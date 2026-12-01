@@ -44,7 +44,7 @@ const soti = await import('../src/soti.js');
 const nameKey = (n) => `asset-name:${Buffer.from(n.toLowerCase()).toString('base64url')}`;
 const asset = (id) => store.get(`asset:${id}`);
 const history = (id) => [...store.entries()].filter(([k]) => k.startsWith(`asset-history:${id}:`)).map(([, v]) => v);
-const sotiDevice = (o) => ({ DeviceId: o.id, DeviceName: o.name, HardwareSerialNumber: o.serial, Model: o.model, Manufacturer: o.make, Platform: 'Android', OSVersion: o.os || '13', IsAgentOnline: o.online ?? true, LastCheckInTime: o.seen || '2026-10-04T10:00:00Z', Path: '\\\\Fleet\\DUB' });
+const sotiDevice = (o) => ({ DeviceId: o.id, DeviceName: o.name, HardwareSerialNumber: o.serial, Model: o.model, Manufacturer: o.make, Platform: 'Android', OSVersion: o.os || '13', IsAgentOnline: o.online ?? true, LastCheckInTime: o.seen || new Date(Date.now() - 86400000).toISOString(), Path: '\\\\Fleet\\DUB' });
 
 beforeEach(async () => {
   store.clear(); secrets.clear(); calls.length = 0; tokenCalls = 0; expireNext = false;
