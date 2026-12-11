@@ -11,6 +11,21 @@ modules:
           route: overview
         - title: Reports
           route: reports
+    # The Internal Asset Operations screens outside Jira settings, so members of the
+    # asset-manager-admins group (not Jira admins) can reach them. Actions stay guarded.
+    - key: retailinmotion-asset-operations
+      resource: crew-tracking
+      resolver:
+        function: crew-tracking
+      title: Asset Operations
+      layout: blank
+      pages:
+        - title: Crew Tracking
+          route: crew-tracking
+        - title: Device Usage Reconciliation
+          route: device-usage
+        - title: SOTI Sync
+          route: soti
 
   jira:adminPage:
     - key: retailinmotion-internal-asset-operations
