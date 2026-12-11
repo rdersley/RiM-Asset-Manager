@@ -34,6 +34,12 @@ The current V1 release candidate includes:
 
 Besides the asset register, this edition includes **Internal Asset Operations** (Jira admin page): Crew Tracking, Device Usage Reconciliation and SOTI Sync, plus the Portal+ snapshot publisher.
 
+## Who can do what
+
+- **Any Jira user:** the register, device pages, Reports, the ticket panel, Split Devices, and editing single devices.
+- **Asset Manager admins:** imports, Data conflicts, Configuration, the Jira scan and Internal Asset Operations. That means Jira administrators, plus members of the Jira group **`asset-manager-admins`**. Create that group in Atlassian Administration and add people to it; they don't need to be Jira admins. Group members reach the crew tools from **Apps → Asset Operations**, because the Jira settings page is only shown to Jira admins.
+- **Jira administrators only:** Backup & restore.
+
 ## Forge app and deployment
 
 This repository has its own Forge app. Before the first deploy:

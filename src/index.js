@@ -16,7 +16,7 @@ import { buildDeviceTimeline, bulkCandidate, dateOnly } from './device-timeline.
 // Actions that change configuration, run Jira discovery or write many assets
 // at once. Everyday create/edit and guarded single delete stay open to users.
 const ADMIN_RESOLVERS = new Set([...BACKUP_RESOLVERS, 'getDeviceFieldsForCopy', 'copyDeviceFieldPage', 'backfillTicketTypesPage', 'saveSettings', 'syncAssetsFromJira', 'bulkImportAssets', 'previewAssetImportReconciliation', 'reconcileAssetImport', 'bulkRemoveAssets', 'getStatusAutomationLog', 'getDataConflicts', 'resolveDataConflict', 'tidyAssetTypes', 'previewJiraScan', 'getDeviceIdReview', 'resolveDeviceIdValue', 'bulkHolderConflicts']);
-const resolver = trackActor(guardResolver(licensedResolver(new Resolver()), ADMIN_RESOLVERS));
+const resolver = trackActor(guardResolver(licensedResolver(new Resolver()), ADMIN_RESOLVERS, { jiraAdminOnly: new Set(BACKUP_RESOLVERS) }));
 defineBackupResolvers(resolver);
 resolver.define('getDeviceFieldsForCopy', async () => deviceFields());
 resolver.define('copyDeviceFieldPage', async ({ payload }) => copyDeviceFieldPage(payload || {}));
